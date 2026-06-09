@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="cards" id="menu-operacoes">
+        <div class="card red" data-op="soma">
+            <p class="tip">+</p>
+            <p class="second-text">Somar</p>
+        </div>
+        <div class="card blue" data-op="subtracao">
+            <p class="tip">-</p>
+            <p class="second-text">Subtrair</p>
+        </div>
+        <div class="card green" data-op="multiplicacao">
+            <p class="tip">×</p>
+            <p class="second-text">Multiplicar</p>
+        </div>
+        <div class="card yellow" data-op="divisao">
+            <p class="tip">÷</p>
+            <p class="second-text">Dividir</p>
+        </div>
+    </div>
+
+    <div class="calc-container hidden" id="calc-container">
+        
+        <div class="calc-box red hidden" id="box-soma">
+            <h2>Operação: Soma</h2>
+            <input type="number" id="soma-n1" placeholder="Número 1">
+            <input type="number" id="soma-n2" placeholder="Número 2">
+            <button onclick="calcular('soma')">Calcular</button>
+            <p class="resultado">Resultado: <span id="res-soma">-</span></p>
+            <button class="btn-voltar" onclick="fecharOperacao()">Voltar</button>
+        </div>
+
+        <div class="calc-box blue hidden" id="box-subtracao">
+            <h2>Operação: Subtração</h2>
+            <input type="number" id="sub-n1" placeholder="Número 1">
+            <input type="number" id="sub-n2" placeholder="Número 2">
+            <button onclick="calcular('subtracao')">Calcular</button>
+            <p class="resultado">Resultado: <span id="res-subtracao">-</span></p>
+            <button class="btn-voltar" onclick="fecharOperacao()">Voltar</button>
+        </div>
+
+        <div class="calc-box green hidden" id="box-multiplicacao">
+            <h2>Operação: Multiplicação</h2>
+            <input type="number" id="mult-n1" placeholder="Número 1">
+            <input type="number" id="mult-n2" placeholder="Número 2">
+            <button onclick="calcular('multiplicacao')">Calcular</button>
+            <p class="resultado">Resultado: <span id="res-multiplicacao">-</span></p>
+            <button class="btn-voltar" onclick="fecharOperacao()">Voltar</button>
+        </div>
+
+        <div class="calc-box yellow hidden" id="box-divisao">
+            <h2>Operação: Divisão</h2>
+            <input type="number" id="div-n1" placeholder="Número 1">
+            <input type="number" id="div-n2" placeholder="Número 2">
+            <button onclick="calcular('divisao')">Calcular</button>
+            <p class="resultado">Resultado: <span id="res-divisao">-</span></p>
+            <button class="btn-voltar" onclick="fecharOperacao()">Voltar</button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

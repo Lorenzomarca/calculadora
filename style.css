@@ -1,0 +1,147 @@
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #121212; 
+} /* CORRIGIDO: Fechamento da chave do body */
+
+.hidden {
+    display: none !important;
+}
+
+.cards {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.red { background-color: #f43f5e; }
+.blue { background-color: #3b82f6; }
+.green { background-color: #22c55e; }
+.yellow { background-color: #eab308; } 
+
+.cards .card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    height: 100px;
+    width: 250px;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+    transition: 400ms;
+
+    /* ADICIONADO: Aplica a animação de flutuar */
+    animation: flutuar 4s ease-in-out infinite;
+}
+
+/* ADICIONADO: Prazos diferentes para cada card flutuar desordenado */
+.cards .card:nth-child(1) { animation-delay: 0s; }
+.cards .card:nth-child(2) { animation-delay: 0.8s; }
+.cards .card:nth-child(3) { animation-delay: 1.6s; }
+.cards .card:nth-child(4) { animation-delay: 2.4s; }
+
+.cards .card p.tip {
+    font-size: 1.5em; 
+    font-weight: 700;
+    margin: 0;
+}
+
+.cards .card p.second-text {
+    font-size: .8em;
+    margin: 5px 0 0 0;
+}
+
+.cards .card:hover {
+    /* ADICIONADO: Pausa a flutuação no hover para priorizar o zoom */
+    animation-play-state: paused;
+    transform: scale(1.1, 1.1);
+}
+
+.cards:hover > .card:not(:hover) {
+    filter: blur(10px);
+    transform: scale(0.9, 0.9);
+}
+
+.calc-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 25px;
+    width: 280px;
+    border-radius: 15px; 
+    color: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+
+    /* OPCIONAL: Se quiser que a caixa de cálculo também flutue (só que mais lento) */
+    animation: flutuar 6s ease-in-out infinite;
+}
+
+.calc-box h2 {
+    margin-top: 0;
+    font-size: 1.2em;
+}
+
+.calc-box input {
+    width: 80%;
+    padding: 8px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 1em;
+}
+
+.calc-box button {
+    width: 85%;
+    padding: 10px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: #fff;
+    color: #333;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.calc-box button:hover {
+    background-color: #e5e5e5;
+}
+
+.calc-box .btn-voltar {
+    background-color: transparent;
+    color: white;
+    border: 1px solid white;
+    margin-top: 15px;
+}
+
+.calc-box .btn-voltar:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.resultado {
+    font-weight: bold;
+    font-size: 1.1em;
+    margin: 15px 0 5px 0;
+}
+
+/* ADICIONADO: Regra de animação que faz o efeito acontecer */
+@keyframes flutuar {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px); /* Move 10px para cima no meio da animação */
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
